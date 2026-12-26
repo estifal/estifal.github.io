@@ -1,0 +1,149 @@
+---
+import "@fontsource-variable/manrope/index.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "../style.css";
+const { en = false, title, description, alternate = true } = Astro.props;
+const home = en ? "/en/" : "/";
+const path = Astro.url.pathname;
+const ru = en ? path.slice(3) : path;
+const other = alternate ? (en ? ru : "/en" + ru) : en ? "/blog/" : "/en/blog/";
+const nav = [
+  ["", en ? "Home" : "Главная"],
+  ["projects/", en ? "Projects" : "Проекты"],
+  ["blog/", en ? "Blog" : "Блог"],
+];
+const abs = (path: string) => new URL(path, Astro.site);
+const lang = en ? "en" : "ru";
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · estifal</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="canonical" href={abs(path)} />
+    {alternate && (
+      <>
+        <link rel="alternate" hreflang="ru" href={abs(ru)} />
+        <link rel="alternate" hreflang="en" href={abs("/en" + ru)} />
+      </>
+    )}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      href={home + "rss.xml"}
+      title="estifal"
+    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} />
+    <meta
+      property="og:type"
+      content={
+        ru.startsWith("/blog/") && ru != "/blog/" ? "article" : "website"
+      }
+    />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme = localStorage.theme || "light";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href={home}>
+          <img src="/mark.svg" alt="" width="31" height="31" />
+          estifal
+        </a>
+        <nav>
+          {nav.map(([slug, label]) => (
+            <a
+              href={home + slug}
+              aria-current={
+                (slug ? path.startsWith(home + slug) : path === home)
+                  ? "page"
+                  : undefined
+              }
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div class="opts">
+          <a
+            href={other}
+            lang={en ? "ru" : "en"}
+            aria-label={en ? "По-русски" : "Read in English"}
+          >
+            {en ? "RU" : "EN"}
+          </a>
+          <button
+            id="theme"
+            aria-label={en ? "Toggle dark theme" : "Переключить тёмную тему"}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              width="21"
+              height="21"
+            >
+              <path
+                class="moon"
+                d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"
+              />
+              <g class="sun">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+              </g>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <span>
+        © {new Date().getFullYear()} {en ? "Andrey" : "Андрей"} · estifal
+      </span>
+      <a href="https://github.com/estifal">
+        GitHub{" "}
+        <svg
+          aria-hidden="true"
+          width="1em"
+          height="1em"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <path d="M5 19 19 5M5 5h14v14" />
+        </svg>
+      </a>
+      <a href={home + "rss.xml"}>RSS</a>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const btn = document.querySelector("#theme")!;
+      const state = () =>
+        btn.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+      state();
+      btn.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        state();
+        try {
+          localStorage.theme = root.dataset.theme;
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

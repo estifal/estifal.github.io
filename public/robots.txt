@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://estifal.github.io/sitemap-index.xml

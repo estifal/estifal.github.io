@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import { posts, dateText } from "../data";
+import "katex/dist/katex.min.css";
+export function getStaticPaths() {
+  return posts.map((post) => ({
+    params: { post: post.url.slice(1, -1) },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { Content, title, description, date, lang, slug } = post;
+const en = lang === "en";
+const alternate = posts.some((a) => a.slug === slug && a.lang !== lang);
+---
+
+<Base {en} {title} {description} {alternate}>
+  <article>
+    <a class="back" href={en ? "/en/blog/" : "/blog/"}>
+      ← {en ? "Blog" : "Блог"}
+    </a>
+    <h1>{title}</h1>
+    <time datetime={date}>{dateText(date, en)}</time>
+    <Content />
+  </article>
+</Base>

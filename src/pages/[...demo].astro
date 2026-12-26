@@ -1,0 +1,194 @@
+---
+import Base from "../layouts/Base.astro";
+import { projects, articles } from "../data";
+export function getStaticPaths() {
+  return [false, true].flatMap((en) =>
+    projects.map((project) => ({
+      params: { demo: (en ? "en/" : "") + "projects/" + project.slug },
+      props: { en, project },
+    })),
+  );
+}
+const { en, project } = Astro.props;
+const price = project.slug === "price";
+const title = project.name[+en];
+const description = project.desc[+en];
+const post = articles(en).find((a) => a.slug === project.slug);
+const t = (ru: string, eng: string) => (en ? eng : ru);
+const labels = price
+  ? [
+      t("Цена, ₽", "Price, ₽"),
+      t("Падение спроса на каждый рубль", "Demand lost per extra ruble"),
+    ]
+  : [
+      t("Истинная вероятность p", "True probability p"),
+      t("Прогноз q", "Prediction q"),
+    ];
+const stats = price
+  ? [
+      t("Спрос, шт.", "Demand, units"),
+      t("Выручка, ₽", "Revenue, ₽"),
+      t("Лучшая цена, ₽", "Best price, ₽"),
+    ]
+  : [
+      t("Энтропия", "Entropy"),
+      t("Кросс-энтропия", "Cross-entropy"),
+      t("Потери, бит", "Excess bits"),
+    ];
+---
+
+<Base {en} {title} {description}>
+  <article>
+    <a class="back" href={en ? "/en/projects/" : "/projects/"}>
+      ← {t("Проекты", "Projects")}
+    </a>
+    <h1>{title}</h1>
+    <p>
+      {price
+        ? t(
+            "При нулевой цене покупатели забрали бы 300 единиц товара. С каждым рублём спрос падает. Подбери цену, при которой выручка будет максимальной.",
+            "At a price of zero, shoppers would take 300 units. Demand drops with each extra ruble. Find the price that maximizes revenue.",
+          )
+        : t(
+            "Источник выдаёт единицу с вероятностью p. Кодировщик считает, что эта вероятность равна q. Попробуй уравнять их и посмотри, что произойдёт с потерями.",
+            "A source emits a one with probability p. The encoder expects a one with probability q. Match them and watch what happens to the excess bits.",
+          )}
+    </p>
+    <div class="demo" data-demo={project.slug}>
+      <div class="metrics" aria-live="polite">
+        {stats.map((s) => (
+          <div>
+            {s}
+            <b></b>
+          </div>
+        ))}
+      </div>
+      <svg
+        viewBox="0 0 540 240"
+        width="100%"
+        role="img"
+        aria-label={
+          price
+            ? t("Зависимость выручки от цены", "Revenue by price")
+            : t(
+                "Кросс-энтропия в битах при изменении q",
+                "Cross-entropy in bits as q varies",
+              )
+        }
+      >
+        <g id="axes" fill="currentColor" font-size="14"></g>
+        <path id="curve" stroke="var(--fg)" fill="none" stroke-width="2.6" />
+        <path
+          id="guide"
+          stroke="var(--accent)"
+          stroke-dasharray="5 4"
+          fill="none"
+          stroke-width="2"
+        />
+        <circle id="point" r="6" fill="var(--accent)" />
+      </svg>
+      {labels.map((label, i) => (
+        <div>
+          <label for={"x" + i}>
+            {label}
+            <output></output>
+          </label>
+          <input
+            id={"x" + i}
+            type="range"
+            min={price ? (i ? 1 : 0) : 1}
+            max={price ? (i ? 4 : 300) : 99}
+            step={price && i ? 0.25 : 1}
+            value={price ? (i ? 1.5 : 60) : i ? 50 : 80}
+          />
+        </div>
+      ))}
+      <button id="reset">{t("Сбросить", "Reset")}</button>
+    </div>
+    <h2>{t("Как читать график", "Reading the chart")}</h2>
+    <p>
+      {price
+        ? t(
+            "Кривая показывает выручку при разных ценах. Оранжевая точка отмечает выбранную цену. Сдвинь второй ползунок вправо. Чем сильнее покупатели реагируют на цену, тем левее оказывается вершина. Спрос в этой учебной модели непрерывен и не может стать отрицательным.",
+            "The curve shows revenue at each price. The orange dot marks your choice. Move the second slider right. As customers become more price sensitive, the peak moves left. This illustrative model treats demand as continuous and clips it at zero.",
+          )
+        : t(
+            "По горизонтали отложен прогноз q, по вертикали — средняя идеальная длина кода в битах на символ. Оранжевая точка показывает твой прогноз. Минимум кривой равен энтропии источника.",
+            "The horizontal axis shows q. The vertical axis measures the average ideal code length in bits per symbol. The orange dot marks your prediction. The minimum equals the source entropy.",
+          )}
+    </p>
+    {post && (
+      <p>
+        <a href={post.url}>{post.title} →</a>
+      </p>
+    )}
+  </article>
+  <script>
+    const demo = document.querySelector<HTMLElement>(".demo")!;
+    const price = demo.dataset.demo === "price";
+    const inputs = [...demo.querySelectorAll("input")];
+    const fmt = (x: number, d = 2) =>
+      x.toLocaleString(document.documentElement.lang, {
+        maximumFractionDigits: d,
+      });
+    function update() {
+      const [a, b] = inputs.map((i) => +i.value);
+      const p = a / 100;
+      const demand = (x: number) => Math.max(0, 300 - b * x);
+      const f = price
+        ? (x: number) => x * demand(x)
+        : (x: number) => -p * Math.log2(x) - (1 - p) * Math.log2(1 - x);
+      const x = price ? a : b / 100;
+      const data = price
+        ? [demand(a), f(a), 150 / b]
+        : [f(p), f(x), Math.max(0, f(x) - f(p))];
+      demo
+        .querySelectorAll("b")
+        .forEach((el, i) => (el.textContent = fmt(data[i], price ? 2 : 4)));
+      demo
+        .querySelectorAll("output")
+        .forEach(
+          (el, i) => (el.textContent = fmt(i ? b : a) + (price ? "" : "%")),
+        );
+      const maxX = price ? 300 : 1,
+        maxY = price ? Math.ceil(22.5 / b) * 1000 : 7;
+      const X = (x: number) => 70 + (450 * x) / maxX,
+        Y = (y: number) => 202 - (174 * y) / maxY;
+      let axes = "";
+      for (let i = 0; i <= 4; i++) {
+        const h = (i * maxY) / 4,
+          v = (i * maxX) / 4;
+        axes +=
+          '<path stroke="var(--line)" d="M70 ' +
+          Y(h) +
+          'H520"/><text x="60" y="' +
+          (Y(h) + 5) +
+          '" text-anchor="end">' +
+          fmt(h) +
+          '</text><text x="' +
+          X(v) +
+          '" y="226" text-anchor="middle">' +
+          fmt(v) +
+          "</text>";
+      }
+      document.querySelector("#axes")!.innerHTML = axes;
+      const path = Array.from({ length: 301 }, (_, i) => {
+        const t = price ? i : 0.01 + (0.98 * i) / 300;
+        return (i ? "L" : "M") + X(t) + " " + Y(f(t));
+      }).join(" ");
+      document.querySelector("#curve")!.setAttribute("d", path);
+      document
+        .querySelector("#guide")!
+        .setAttribute("d", "M" + X(x) + " 202V" + Y(f(x)));
+      const dot = document.querySelector("#point")!;
+      dot.setAttribute("cx", String(X(x)));
+      dot.setAttribute("cy", String(Y(f(x))));
+    }
+    inputs.forEach((i) => i.addEventListener("input", update));
+    demo.querySelector("button")!.addEventListener("click", () => {
+      inputs.forEach((i) => (i.value = i.defaultValue));
+      update();
+    });
+    update();
+  </script>
+</Base>
