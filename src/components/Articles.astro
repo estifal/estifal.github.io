@@ -1,12 +1,17 @@
 ---
-import { articles, dateText } from "../data";
-const { en, limit } = Astro.props;
+import { dateText, type posts } from "../data";
+
+interface Props {
+  en: boolean;
+  items: typeof posts;
+}
+
+const { en, items } = Astro.props;
 ---
 
 <div class="articles">
-  {articles(en)
-    .slice(0, limit)
-    .map((a) => (
+  {
+    items.map((a) => (
       <a href={a.url}>
         <time datetime={a.date}>{dateText(a.date, en)}</time>
         <strong>{a.title}</strong>
@@ -24,5 +29,6 @@ const { en, limit } = Astro.props;
           </svg>
         </span>
       </a>
-    ))}
+    ))
+  }
 </div>

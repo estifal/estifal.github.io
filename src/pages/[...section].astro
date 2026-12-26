@@ -18,7 +18,10 @@ export function getStaticPaths() {
 }
 const { en, section } = Astro.props;
 const home = en ? "/en/" : "/";
-const hasPosts = articles(en).length > 0;
+const posts = articles(en);
+const picks = ["inverse-majority", "monotone-agreement", "agreement"];
+const recommended = picks.flatMap((slug) => posts.filter((p) => p.slug === slug));
+const latest = posts.filter((p) => !picks.includes(p.slug)).slice(0, 3);
 const intro = en
   ? "I currently lead the development of the algorithms at the core of X5 Group’s pricing system. This is where I share my thoughts."
   : "Сейчас я руковожу разработкой алгоритмического ядра системы ценообразования в X5 Group. Здесь делюсь своими мыслями.";
@@ -41,7 +44,15 @@ const title = section ? blog : en ? "Andrei Strokov — ML Engineer" : "Андр
       {winter ? <WinterPortrait {en} /> : <Surface />}
     </div>
   )}
-  {(section || hasPosts) && (
+  {!section && recommended.length > 0 && (
+    <section>
+      <div class="sectionhead">
+        <h2>{en ? "Recommended reading" : "Рекомендую к прочтению"}</h2>
+      </div>
+      <Articles {en} items={recommended} />
+    </section>
+  )}
+  {(section || latest.length > 0) && (
     <section>
       {!section && (
         <div class="sectionhead">
@@ -49,8 +60,8 @@ const title = section ? blog : en ? "Andrei Strokov — ML Engineer" : "Андр
           <a href={home + "blog/"}>{en ? "All posts" : "Все статьи"} →</a>
         </div>
       )}
-      {hasPosts ? (
-        <Articles {en} limit={section ? undefined : 3} />
+      {posts.length > 0 ? (
+        <Articles {en} items={section ? posts : latest} />
       ) : (
         <p>{en ? "No posts yet." : "Пока нет статей."}</p>
       )}
