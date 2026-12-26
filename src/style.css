@@ -295,6 +295,13 @@ article a:hover {
 article img {
   max-width: 100%;
 }
+/* Keep inline formulas together and leave room for nested exponents. */
+article :not(.katex-display) > .katex {
+  display: inline-block;
+  max-width: 100%;
+  font-size: 1.12em;
+  padding-block: 0.18em;
+}
 article pre,
 .katex-display {
   overflow: auto;
