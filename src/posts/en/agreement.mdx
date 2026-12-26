@@ -1,0 +1,289 @@
+---
+title: "How likely is agreement when we start from different premises?"
+description: "How likely are two rational people to reach the same conclusion if each can justify it only by relying on premises the other considers false?"
+date: "2026-12-26"
+---
+
+**How likely are two rational people to reach the same conclusion if each can justify it only by relying on premises the other considers false?**
+
+## 1. A model of two rational agents
+
+Let $A$ be a set of basic propositions.
+
+$$
+A=\{a_1,a_2,\ldots,a_n\}.
+$$
+
+Each person has their own view of which propositions are true. For now, suppose each takes a definite position on every proposition. We can represent their beliefs by two vectors.
+
+$$
+X,Y\in\{0,1\}^n.
+$$
+
+For example, suppose two people describe the same drawing from memory.
+
+| Premise | X | Y |
+|---|:---:|:---:|
+| The drawing contains a red circle | + | + |
+| The drawing contains a blue triangle | + | − |
+| The drawing contains a green square | + | − |
+| The drawing contains a yellow star | − | + |
+| The drawing contains a black arrow | + | + |
+
+We can measure how far apart their beliefs are using the normalized Hamming distance.
+
+$$
+\delta(X,Y)=\frac{1}{n}\sum_{i=1}^{n}\mathbf 1\{X_i\ne Y_i\}.
+$$
+
+In our example, $\delta=0.6$.
+
+Suppose also that both people use the same rules of inference, reason without error and never reconsider their premises.
+
+## 2. What counts as agreement?
+
+Suppose we ask both agents to evaluate a proposition $\varphi$.
+
+In general, an agent with theory $T$ can give one of three answers.
+
+$$
+v_T(\varphi)=
+\begin{cases}
++1,&T\vdash\varphi,\\
+-1,&T\vdash\neg\varphi,\\
+0,&\text{otherwise}.
+\end{cases}
+$$
+
+We assume each theory is consistent. We'll need the third answer, zero, once we allow agents to have incomplete knowledge.
+
+| X | Y | Outcome |
+|---|---|---|
+| Yes | Yes | Agreement |
+| No | No | Agreement |
+| Yes | No | Direct disagreement |
+| No | Yes | Direct disagreement |
+| Yes / No | I don't know | One agent lacks enough information to decide |
+| I don't know | I don't know | Both are uncertain |
+
+Now let $\mu$ be a probability distribution over the propositions we might ask about.
+
+The probability of agreement is then
+
+$$
+\boxed{
+C_\mu(X,Y)=
+\Pr_{\varphi\sim\mu}
+\bigl(v_X(\varphi)v_Y(\varphi)=1\bigr)
+}
+$$
+
+and the probability of direct disagreement is
+
+$$
+D_\mu(X,Y)=
+\Pr_{\varphi\sim\mu}
+\bigl(v_X(\varphi)v_Y(\varphi)=-1\bigr).
+$$
+
+The remaining probability covers cases where at least one agent is uncertain.
+
+In the complete Boolean model, $C_\mu+D_\mu=1$.
+
+## 3. Two ways to agree
+
+Let $\Gamma$ be the set of premises the two agents share.
+
+**Case 1. The shared premises suffice.**
+
+For example, suppose
+
+$$
+X=\{A,B,C\},\qquad Y=\{A,\neg B,\neg C\}.
+$$
+
+Both agents can derive $A$. Their disagreements play no role here.
+
+**Case 2. The agents reach the same conclusion from opposite premises.**
+
+Consider
+
+$$
+X=\{A,B\},\qquad Y=\{\neg A,\neg B\}.
+$$
+
+They disagree on every basic proposition. Yet both can prove
+
+$$
+A\leftrightarrow B.
+$$
+
+The first agent thinks both propositions are true. The second thinks both are false. They agree that the two propositions have the same truth value.
+
+There's no way to derive that conclusion from the empty set of premises.
+
+So I'd split the probability of agreement into two parts.
+
+$$
+\boxed{
+C_\mu(X,Y)=C_{\mathrm{shared}}+C_{\mathrm{different}}
+}
+$$
+
+The first is the probability that the shared premises alone settle the question,
+
+$$
+C_{\mathrm{shared}}
+=
+\Pr_{\varphi\sim\mu}
+\bigl(\Gamma\vdash\varphi
+\;\lor\;
+\Gamma\vdash\neg\varphi\bigr),
+$$
+
+and $C_{\mathrm{different}}$ is the probability that both agents give the same definite answer even though their shared premises don't suffice to justify it.
+
+It's this second probability that I'd like to study.
+
+## 4. A first result
+
+**If two agents disagree on exactly one premise, their shared premises alone justify every conclusion they agree on.**
+
+Formally, let
+
+$$
+T_1=\Gamma\cup\{A\},
+\qquad
+T_2=\Gamma\cup\{\neg A\}.
+$$
+
+Then
+
+$$
+\operatorname{Th}(T_1)\cap\operatorname{Th}(T_2)
+=
+\operatorname{Th}(\Gamma).
+$$
+
+The proof is by cases. If we can derive a proposition both under $A$ and under $\neg A$, we can derive it regardless of whether $A$ is true.
+
+Hence
+
+$$
+\boxed{C_{\mathrm{different}}=0.}
+$$
+
+This result is implicit in the [section on replacing axioms](/papers/theorem-survival/en.pdf#page=7) in our paper on theorem survival.
+
+With two disagreements, the equality can already fail, as we saw with $A\leftrightarrow B$.
+
+## 5. Can more disagreements make agreement more likely?
+
+Yes. A simple model is enough to show how.
+
+Suppose the agents have $n$ independent basic beliefs and disagree on exactly $d$ of them.
+
+We choose two distinct propositions uniformly at random and ask whether they have the same truth value.
+
+$$
+\varphi_{ij}=a_i\leftrightarrow a_j.
+$$
+
+The agents give the same answer in two cases.
+
+- They agree on both premises.
+- They disagree on both premises.
+
+If they disagree on exactly one of the two, they give opposite answers.
+
+This gives us an exact formula.
+
+$$
+\boxed{
+C(n,d)=
+\frac{\binom{n-d}{2}+\binom{d}{2}}
+{\binom n2}
+}
+$$
+
+As $n\to\infty$ and $d/n\to\delta$, the probability of agreement tends to
+
+$$
+C(\delta)=(1-\delta)^2+\delta^2.
+$$
+
+Here's how the two terms contribute to the total.
+
+| Fraction of beliefs in dispute | Agreement from shared premises | Agreement from different premises | Total agreement |
+|---:|---:|---:|---:|
+| 0% | 100% | 0% | **100%** |
+| 10% | 81% | 1% | **82%** |
+| 20% | 64% | 4% | **68%** |
+| 30% | 49% | 9% | **58%** |
+| 40% | 36% | 16% | **52%** |
+| 50% | 25% | 25% | **50%** |
+| 60% | 16% | 36% | **52%** |
+| 70% | 9% | 49% | **58%** |
+| 80% | 4% | 64% | **68%** |
+| 90% | 1% | 81% | **82%** |
+| 100% | 0% | 100% | **100%** |
+
+We get a U-shaped curve.
+
+**In this model, two people with completely opposite beliefs agree more often than two people who share half their beliefs.**
+
+Of course, the result depends on the structure of the questions we chose. It's too early to say whether it holds for human judgments more broadly.
+
+But it does rule out a natural conjecture that the probability of agreement must decrease monotonically as the number of disagreements grows.
+
+## 6. A more general result
+
+Now suppose we choose $k$ of the $n$ independent basic propositions uniformly at random. The question can be any Boolean function of those $k$ propositions.
+
+Suppose the agents agree on an answer that their shared premises alone can't justify. As we've seen, they must then disagree on at least two of the selected propositions.
+
+This gives us an upper bound that holds for every Boolean function in this model.
+
+$$
+\boxed{
+C_{\mathrm{different}}
+\leq
+1-
+\frac{
+\binom{n-d}{k}
++
+d\binom{n-d}{k-1}
+}{
+\binom nk
+}
+}
+$$
+
+The right-hand side is the probability that the agents disagree on at least two of the $k$ premises.
+
+**The bound is sharp.**
+
+Suppose the first agent believes every basic proposition is true. We ask whether the number of false propositions among the selected $k$ differs from one.
+
+If the agents disagree on at least two of the selected premises, both answer yes, even though their shared premises don't suffice to justify that answer.
+
+I checked this construction exhaustively for $n\leq9$. I also checked the necessary condition for every Boolean function of up to three variables. The proof above holds for arbitrary $n$.
+
+For fixed $k$, the limiting bound as $n\to\infty$ is
+
+$$
+C_{\mathrm{different}}
+\leq
+1-(1-\delta)^k
+-k\delta(1-\delta)^{k-1}.
+$$
+
+For small $\delta$, this becomes
+
+$$
+C_{\mathrm{different}}
+\leq
+\binom{k}{2}\delta^2+O(\delta^3).
+$$
+
+So when the agents disagree on only a small fraction of their premises, the probability of this kind of agreement grows no faster than the square of that fraction.
