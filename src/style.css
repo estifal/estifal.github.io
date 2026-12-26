@@ -233,6 +233,12 @@ time {
   font-size: 20px;
   letter-spacing: -0.025em;
 }
+.articles strong small {
+  color: var(--muted);
+  font: 400 0.8em "IBM Plex Mono", monospace;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
 .articles span {
   margin-left: auto;
 }

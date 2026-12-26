@@ -4,17 +4,21 @@ import { dateText, type posts } from "../data";
 interface Props {
   en: boolean;
   items: typeof posts;
+  numbered?: boolean;
 }
 
-const { en, items } = Astro.props;
+const { en, items, numbered = false } = Astro.props;
 ---
 
 <div class="articles">
   {
-    items.map((a) => (
+    items.map((a, index) => (
       <a href={a.url}>
         <time datetime={a.date}>{dateText(a.date, en)}</time>
-        <strong>{a.title}</strong>
+        <strong>
+          {numbered && <small>{index + 1}/{items.length}&nbsp;</small>}
+          {a.title}
+        </strong>
         <span>
           <svg
             aria-hidden="true"

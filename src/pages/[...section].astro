@@ -48,7 +48,7 @@ const title = section ? blog : `${en ? "Andrei Strokov" : "Андрей Стро
       <div class="sectionhead">
         <h2>{en ? "Recommended reading" : "Рекомендую к прочтению"}</h2>
       </div>
-      <Articles {en} items={recommended} />
+      <Articles {en} items={recommended} numbered />
     </section>
   )}
   {(section || latest.length > 0) && (
