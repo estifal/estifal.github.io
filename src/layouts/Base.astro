@@ -9,7 +9,6 @@ const ru = en ? path.slice(3) : path;
 const other = alternate ? (en ? ru : "/en" + ru) : en ? "/blog/" : "/en/blog/";
 const nav = [
   ["", en ? "Home" : "Главная"],
-  ["projects/", en ? "Projects" : "Проекты"],
   ["blog/", en ? "Blog" : "Блог"],
 ];
 const abs = (path: string) => new URL(path, Astro.site);

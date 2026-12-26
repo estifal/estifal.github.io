@@ -54,16 +54,14 @@ button {
   padding: 0;
 }
 a,
-button,
-.card h3 span {
+button {
   transition:
     color 0.2s,
     transform 0.2s,
     border-color 0.2s;
 }
 a:hover,
-button:hover,
-.card:hover h3 span {
+button:hover {
   color: var(--accent);
 }
 :focus-visible {
@@ -106,7 +104,6 @@ nav,
 .github,
 footer,
 .sectionhead,
-.card h3,
 .articles a,
 .eyebrow,
 .opts button {
@@ -215,8 +212,7 @@ em {
   color: var(--bg);
   background: var(--accent);
 }
-canvas,
-.art svg {
+canvas {
   width: 100%;
   display: block;
 }
@@ -235,49 +231,10 @@ section {
   font-weight: 650;
   font-size: 15px;
 }
-.cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-.card {
-  border-radius: 18px;
-  background: var(--panel);
-  overflow: hidden;
-  border: 1px solid var(--line);
-}
-.card:hover {
-  transform: translateY(-3px);
-  border-color: var(--muted);
-  color: var(--fg);
-}
-.art {
-  background-image: radial-gradient(#85858a36 0.85px, transparent 0.9px);
-  background-size: 14px 14px;
-  padding-block: 5px;
-}
-.peach {
-  background-color: var(--peach);
-}
-.blue {
-  background-color: var(--blue);
-}
-.cardbody {
-  padding: 24px 27px 26px;
-}
-.card h3 {
-  justify-content: space-between;
-  gap: 10px;
-}
-.card h3 span,
 .articles span {
   font-weight: 500;
   font-size: 23px;
   line-height: 1;
-}
-.card p {
-  margin-top: 9px;
-  max-width: 420px;
 }
 .articles a {
   border-top: 1px solid var(--line);
@@ -343,47 +300,6 @@ article pre,
   overflow: auto;
   padding: 12px;
 }
-.demo {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 24px;
-  margin: 30px 0;
-}
-.metrics {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 14px;
-  color: var(--muted);
-}
-.metrics b {
-  display: block;
-  color: var(--fg);
-  font-size: clamp(18px, 3vw, 26px);
-  font-variant-numeric: tabular-nums;
-}
-.metrics div:last-child b {
-  color: var(--accent);
-}
-.demo label {
-  display: flex;
-  justify-content: space-between;
-  font-weight: 700;
-  margin: 14px 0 5px;
-}
-input[type="range"] {
-  accent-color: var(--accent);
-  width: 100%;
-  margin: 0;
-  cursor: pointer;
-}
-.demo button {
-  margin-top: 18px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 @media (max-width: 850px) {
   .bar {
     height: 72px;
@@ -396,12 +312,6 @@ input[type="range"] {
   }
   .hero {
     padding-block: 48px;
-  }
-  .cards {
-    gap: 16px;
-  }
-  .cardbody {
-    padding: 18px;
   }
   h3 {
     font-size: 20px;
@@ -460,10 +370,6 @@ input[type="range"] {
   .sectionhead {
     margin-bottom: 18px;
   }
-  .cards {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
   .articles a {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -488,12 +394,6 @@ input[type="range"] {
   }
   article p {
     font-size: 17px;
-  }
-  .demo {
-    padding: 14px;
-  }
-  .metrics {
-    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

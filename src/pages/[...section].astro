@@ -2,12 +2,11 @@
 import { existsSync } from "node:fs";
 import { articles } from "../data";
 import Base from "../layouts/Base.astro";
-import Cards from "../components/Cards.astro";
 import Articles from "../components/Articles.astro";
 import Surface from "../components/Surface.astro";
 export function getStaticPaths() {
   return [false, true].flatMap((en) =>
-    ["", "blog", "projects"].map((section) => ({
+    ["", "blog"].map((section) => ({
       params: {
         section:
           [en ? "en" : "", section].filter(Boolean).join("/") || undefined,
@@ -21,18 +20,10 @@ const home = en ? "/en/" : "/";
 const hasPosts = articles(en).length > 0;
 const hasResume = existsSync("public/resume.pdf");
 const intro = en
-  ? "I build machine learning and optimization systems. Try the interactive demos below to explore pricing and information theory."
-  : "Занимаюсь машинным обучением и оптимизацией. В интерактивных проектах показываю, как цена влияет на выручку и сколько бит стоит ошибка прогноза.";
-const project = en ? "Projects" : "Проекты";
+  ? "I build machine learning and optimization systems."
+  : "Занимаюсь машинным обучением и оптимизацией.";
 const blog = en ? "Blog" : "Блог";
-const title =
-  section === "blog"
-    ? blog
-    : section
-      ? project
-      : en
-        ? "Andrey — ML Engineer"
-        : "Андрей — ML Engineer";
+const title = section ? blog : en ? "Andrey — ML Engineer" : "Андрей — ML Engineer";
 ---
 
 <Base {en} {title} description={intro}>
@@ -81,39 +72,18 @@ const title =
       <Surface />
     </div>
   )}
-  {section !== "blog" && (
+  {(section || hasPosts) && (
     <section>
-      <div class="sectionhead">
-        {section ? (
-          <h1>{project}</h1>
-        ) : (
-          <h2>{en ? "Interactive projects" : "Интерактивные проекты"}</h2>
-        )}
-      </div>
-      <Cards {en} />
-    </section>
-  )}
-  {(section === "blog" || (!section && hasPosts)) && (
-    <section>
-      <div class="sectionhead">
-        {section ? (
-          <h1>{blog}</h1>
-        ) : (
-          <>
-            <h2>{en ? "Latest posts" : "Последние статьи"}</h2>
-            <a href={home + "blog/"}>{en ? "All posts" : "Все статьи"} →</a>
-          </>
-        )}
-      </div>
+      {!section && (
+        <div class="sectionhead">
+          <h2>{en ? "Latest posts" : "Последние статьи"}</h2>
+          <a href={home + "blog/"}>{en ? "All posts" : "Все статьи"} →</a>
+        </div>
+      )}
       {hasPosts ? (
         <Articles {en} limit={section ? undefined : 3} />
       ) : (
-        <>
-          <p>{en ? "No posts yet." : "Пока нет статей."}</p>
-          <a class="github" href={home + "projects/"}>
-            {en ? "Explore projects" : "Смотреть проекты"} →
-          </a>
-        </>
+        <p>{en ? "No posts yet." : "Пока нет статей."}</p>
       )}
     </section>
   )}

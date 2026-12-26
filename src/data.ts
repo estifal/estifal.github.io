@@ -1,23 +1,3 @@
-export const projects = [
-  {
-    slug: "price",
-    name: ["Цена и выручка", "Price and revenue"],
-    tag: "Optimization",
-    desc: [
-      "Как найти максимум выручки, если спрос зависит от цены?",
-      "How do you maximize revenue when demand changes with price?",
-    ],
-  },
-  {
-    slug: "entropy",
-    name: ["Цена ошибки в битах", "The cost of a wrong guess"],
-    tag: "Information theory",
-    desc: [
-      "Сколько лишних бит стоит неверная оценка вероятности?",
-      "How many extra bits does a poor probability estimate cost?",
-    ],
-  },
-];
 const files = import.meta.glob("./posts/*/*.{md,mdx}", {
   eager: true,
 }) as Record<string, any>;
