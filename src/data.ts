@@ -14,11 +14,15 @@ export const posts = Object.entries(files)
       url: (lang === "en" ? "/en" : "") + "/blog/" + slug + "/",
     };
   })
-  .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+  .sort(
+    (a, b) =>
+      Date.parse(b.date) - Date.parse(a.date) ||
+      a.slug.localeCompare(b.slug, "en"),
+  );
 export const articles = (en: boolean) =>
   posts.filter((p) => p.lang === (en ? "en" : "ru"));
 export const dateText = (iso: string, en: boolean) =>
-  new Date(iso).toLocaleDateString(en ? "en-GB" : "ru-RU", {
+  new Date(iso.slice(0, 10)).toLocaleDateString(en ? "en-GB" : "ru-RU", {
     year: "numeric",
     month: "short",
     day: "numeric",
