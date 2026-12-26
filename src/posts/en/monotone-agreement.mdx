@@ -1,0 +1,17 @@
+---
+title: "Agreement without a common sufficient reason for monotone Boolean functions"
+description: "How often can two people agree when their shared premises do not suffice to determine the answer?"
+date: "2026-12-26"
+---
+
+**Andrei Strokov and ChatGPT (OpenAI)** · Preprint
+
+## Abstract
+
+Two people can reach the same conclusion even when their shared premises do not suffice to establish it. We represent the premises by a binary vector and the decision rule by a monotone Boolean function. The first vector is uniform on $\{0,1\}^n$. To obtain the second, we flip each bit independently with probability $p$. How large can the probability be that the outputs agree and the shared coordinates fail to determine them?
+
+For fixed $0<p<1/2$ and all sufficiently large $n$, every maximizer is, up to duality, one of two adjacent Hamming weight thresholds. If the output must be one on exactly half the inputs, every maximizer is a weighted majority with one distinguished coordinate. We locate its weight up to two explicit choices. The two optima tend to $1$ and $1-p$, respectively. We determine their gaps from these limits with exponentially small relative error.
+
+Under balance at $p=1/2$, ordinary majority with a balanced tie rule is optimal. For odd $n$ we determine the asymptotic size of the first increase in $p$ at which majority loses optimality. For $s=2p-1\in[n^{-A},1]$ and fixed $A>0$, the balanced optimum falls short of $1/2$ by order $(\log n)\min\{1,s\log n\}/n$.
+
+[Full paper in English (PDF, 12 pages)](/papers/monotone-agreement/en.pdf) · [Русский PDF](/papers/monotone-agreement/ru.pdf) · [Source and verification code (GitHub)](https://github.com/estifal/papers/tree/d1331bb600a798d41b32bd27af6a1d6ef1486003/monotone-agreement)

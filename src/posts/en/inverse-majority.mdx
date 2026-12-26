@@ -1,0 +1,17 @@
+---
+title: "Recovering Hamming distance from agreement on binary questions"
+description: "Can agreement rates reveal how many underlying judgments two people disagree on?"
+date: "2026-12-26"
+---
+
+**Andrei Strokov and ChatGPT (OpenAI)** · Preprint
+
+## Abstract
+
+Two people compare their binary lists of length $n$ with the same random reference. Can the frequency with which their decisions agree reveal the number $d$ of disagreements in the lists? If both use a common threshold on the number of matches, distances $2j-1$ and $2j$ are indistinguishable. We find a mixture of two threshold pairs that maximizes the minimum gap between probabilities at consecutive distances. Asking both people the same strict majority question on a random subset of coordinates attains the same asymptotic gap $2/(\pi n)$.
+
+Suppose that in each trial a fresh uniform isometry of the Boolean cube is applied to both lists and hidden from the observer. The minimax number of trials for exact recovery of $d$ with error probability at most $\alpha$, for $0<\alpha\le 1/4$, is $\Theta(n^2\log(1/\alpha))$. The lower bound allows adaptive choices of arbitrary binary rules and observation of both answers.
+
+In the same model with an unknown mixture of monotone self-dual rules, an agreement probability $C\ge7/8$ implies the sharp bound $d\le n(1-C)$. For ordinary majority with odd $n$, we also determine the distance at which agreement without a common sufficient reason is most likely. It is asymptotic to $\sqrt{n\log n/2}$.
+
+[Full paper in English (PDF, 11 pages)](/papers/inverse-majority/en.pdf) · [Русский PDF](/papers/inverse-majority/ru.pdf) · [Source and verification code (GitHub)](https://github.com/estifal/papers/tree/d1331bb600a798d41b32bd27af6a1d6ef1486003/inverse-majority)
