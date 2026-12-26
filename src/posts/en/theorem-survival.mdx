@@ -1,14 +1,27 @@
 ---
-title: "What survives when we delete axioms?"
-description: "Delete 30 out of 100 axioms. One theorem survives with probability close to 100%, another with just 22%. How far apart can the answers be?"
+title: "Sharp bounds for theorem survival under random axiom deletion"
+description: "What determines the probability that a theorem remains provable after we delete 30 of 100 axioms?"
 date: "2026-12-26"
 ---
 
 import TheoremSurvival from '../../components/TheoremSurvival.astro';
 
-**Andrei Strokov and ChatGPT** · Preprint
+**Andrei Strokov and ChatGPT (OpenAI)** · Preprint
 
-[Full paper in English (PDF)](/papers/theorem-survival/en.pdf) · [Русский PDF](/papers/theorem-survival/ru.pdf) · [Sources and checks (ZIP)](/papers/theorem-survival/sources.zip)
+## Abstract
+
+How much of a theory survives the loss of a random set of axioms? For a consequence of $n$ labelled axioms, let $r$ be the fewest deletions that destroy entailment. For each $i < r$, let $d_i$ be the largest, over all $i$ deletions, of the minimum number of remaining axioms sufficient for the consequence.
+
+We determine the smallest possible loss probability for every feasible profile $(d_0,\ldots,d_{r-1})$. We also determine the largest when $n\ge\sum_i d_i-1$. Each extremum holds simultaneously for every deletion count and hence for every exchangeable deletion law. The upper extremizer uses disjoint supports when they fit. With one fewer axiom, a system of three intersecting supports replaces two of the blocks.
+
+A related argument determines, at each Hamming weight, the maximum number of satisfying assignments of a width-$d$ CNF on $dr-1$ variables with no solution below weight $r$. We also characterize which loss patterns under replacement are compatible with given deletion outcomes.
+
+[Full paper in English (PDF, 11 pages)](/papers/theorem-survival/en.pdf) · [Русский PDF](/papers/theorem-survival/ru.pdf) · [Source and verification code (GitHub)](https://github.com/estifal/papers/tree/651fd258105975d4fce5e5ea3c56f72be0460f0d/theorem-survival) · [ZIP](https://github.com/estifal/papers/releases/download/theorem-survival-v1/sources.zip)
+
+The [section on the use of AI](/papers/theorem-survival/en.pdf#page=10) describes how ChatGPT and Codex helped formulate the problem, develop and check proofs, and draft the manuscript.
+
+<details>
+<summary style={{ cursor: 'pointer' }}><strong>Interactive example with two theorems and 100 axioms</strong></summary>
 
 Suppose we cross out 30 of 100 axioms at random. A theorem needs at least ten distinct axioms, and ten suffice. Even if someone deliberately picked nine axioms to spoil the proof, we could still find ten among the remaining axioms that would do the job. A well-chosen set of ten deletions, however, can destroy entailment.
 
@@ -23,7 +36,7 @@ Move the slider. Both theorems survive any nine deletions. Beyond that point, th
 
 To lose A when deleting 30 axioms, we have to erase all ten designated variables. That leaves 70 variables, none of them designated. To lose B, it suffices to hit every group at least once. These observations let us count the bad sets exactly.
 
-The survival probabilities are **99.999826%** and **21.580620%**. These are the sharp endpoints, rounded to six decimal places. Every other theorem with the same profile lies between them.
+After 30 deletions, A survives with probability **99.999826%** and B with probability **21.580620%**. These are the sharp endpoints, rounded to six decimal places. Every other theorem with the same profile lies between them.
 
 ## What determines survival?
 
@@ -51,6 +64,4 @@ Suppose we replace one axiom with its negation in classical logic. If the theore
 
 For several axioms we need to check every combination of signs. For example, $A$ and $B$ together entail $A\leftrightarrow B$. Negating both still gives the equivalence. Deleting both leaves an empty set of premises from which the equivalence no longer follows.
 
-The [full paper](/papers/theorem-survival/en.pdf) includes the proofs, a consequence for Boolean formulas in conjunctive normal form and an exhaustive check on monotone functions of up to six variables. The [archive](/papers/theorem-survival/sources.zip) contains both LaTeX manuscripts, the verification programs and their expected outputs.
-
-*ChatGPT is an AI system developed by OpenAI. The paper describes its contribution in the final section.*
+</details>
