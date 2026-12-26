@@ -1,0 +1,49 @@
+---
+title: "Class sizes and the concentration of equivalent pairs under k-associativity"
+description: "How can 97% of parenthesizations have no equivalent alternative when the average number of alternatives is 753? Two thresholds for a weakened associative law."
+date: "2026-12-26"
+---
+
+**Andrei Strokov and ChatGPT (OpenAI)** · Preprint
+
+[Full paper in English (PDF, 12 pages)](/papers/k-associativity/en.pdf) · [Русский PDF](/papers/k-associativity/ru.pdf) · [Source and verification code (ZIP)](/papers/k-associativity/sources.zip)
+
+Choose a parenthesization of a word of 1,024 letters uniformly at random. Under the law of $k$-associativity with $k=15$, **97.09%** of parenthesizations have no equivalent alternative. Yet the average number of alternatives is **about 753**. Where do they come from?
+
+## Which equalities survive?
+
+Ordinary associativity lets us change parentheses freely while preserving the order of the letters. What happens when we weaken that law? Consider the case $k=2$ of the law studied by [Hein and Huang](https://arxiv.org/abs/1508.01688).
+
+$$
+((a*b)*c)*d = a*((b*c)*d).
+$$
+
+We can substitute an entire expression for any letter and apply the rule in either direction inside any subexpression. Two parenthesizations are equivalent if a sequence of these moves connects them.
+
+On four letters there are five parenthesizations. The equality above connects two of them. Each of the other three forms a class of its own. So a random parenthesization has an alternative with probability $2/5$, while two distinct parenthesizations chosen uniformly are equivalent with probability $1/10$.
+
+## Two thresholds
+
+Let $N$ be the number of letters and $S$ the size of the class containing a uniformly chosen parenthesization. The number of alternatives is $W=S-1$. In Theorem 1 we show that the threshold for having any alternative is near $\log_2 N$, while the threshold for the mean number of alternatives is near $2\log_2 N$.
+
+Whenever $k/\log_2 N$ tends to a number strictly between 1 and 2, both limits hold at once.
+
+$$
+\Pr(W>0)\to 0,\qquad \mathbb{E}W\to\infty.
+$$
+
+In the example with 1,024 letters, the remaining 2.91% of parenthesizations have an average of 25,886 alternatives each. That brings the overall mean to 752.56. These figures are rounded from exact counts.
+
+## How many expressions account for half the equalities?
+
+A class of size $b$ contributes $b(b-1)$ ordered pairs of distinct equivalent expressions. We want to keep as few expressions as possible while retaining both members of at least half the pairs. Write $f_{1/2}$ for the smallest fraction of expressions we need to keep.
+
+For $N=4^r$ and $k=3r$, as $r\to\infty$, we obtain
+
+$$
+f_{1/2}=N^{-(3/4+o(1))N^{1/4}}.
+$$
+
+The constant $3/4$ is optimal even when we can keep just part of each class. [Theorem 2 and Corollary 3](/papers/k-associativity/en.pdf#page=2) give a more precise estimate and a formula for any fixed fraction of pairs strictly between zero and one.
+
+The [methodology section](/papers/k-associativity/en.pdf#page=1) describes the contributions of ChatGPT and Codex to the model, proofs and computations.
