@@ -21,6 +21,13 @@ export const posts = Object.entries(files)
   );
 export const articles = (en: boolean) =>
   posts.filter((p) => p.lang === (en ? "en" : "ru"));
+
+const agreementSlugs = ["agreement", "monotone-agreement", "inverse-majority"];
+export const agreementSeries = (en: boolean) => {
+  const localized = articles(en);
+  return agreementSlugs.flatMap((slug) => localized.filter((p) => p.slug === slug));
+};
+
 export const dateText = (iso: string, en: boolean) =>
   new Date(iso.slice(0, 10)).toLocaleDateString(en ? "en-GB" : "ru-RU", {
     year: "numeric",

@@ -2,7 +2,7 @@
 import { focus, intro } from "../profile";
 import Contacts from "../components/Contacts.astro";
 import WinterPortrait from "../components/WinterPortrait.astro";
-import { articles, winter } from "../data";
+import { agreementSeries, articles, winter } from "../data";
 import Base from "../layouts/Base.astro";
 import Articles from "../components/Articles.astro";
 import Surface from "../components/Surface.astro";
@@ -20,9 +20,8 @@ export function getStaticPaths() {
 const { en, section } = Astro.props;
 const home = en ? "/en/" : "/";
 const posts = articles(en);
-const picks = ["agreement", "monotone-agreement", "inverse-majority"];
-const recommended = picks.flatMap((slug) => posts.filter((p) => p.slug === slug));
-const latest = posts.filter((p) => !picks.includes(p.slug)).slice(0, 3);
+const recommended = agreementSeries(en);
+const latest = posts.filter((p) => !recommended.includes(p)).slice(0, 3);
 const description = intro(en);
 const blog = en ? "Blog" : "Блог";
 const title = section ? blog : `${en ? "Andrei Strokov" : "Андрей Строков"} — ${focus}`;

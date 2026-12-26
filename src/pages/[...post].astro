@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { posts, dateText } from "../data";
+import { agreementSeries, posts, dateText } from "../data";
 import "katex/dist/katex.min.css";
 export function getStaticPaths() {
   return posts.map((post) => ({
@@ -12,6 +12,10 @@ const { post } = Astro.props;
 const { Content, title, description, date, lang, slug } = post;
 const en = lang === "en";
 const alternate = posts.some((a) => a.slug === slug && a.lang !== lang);
+const series = agreementSeries(en);
+const index = series.findIndex((part) => part.slug === slug);
+const previous = index > 0 ? series[index - 1] : undefined;
+const next = index >= 0 ? series[index + 1] : undefined;
 ---
 
 <Base {en} {title} {description} {alternate}>
@@ -22,5 +26,21 @@ const alternate = posts.some((a) => a.slug === slug && a.lang !== lang);
     <h1>{title}</h1>
     <time datetime={date}>{dateText(date, en)}</time>
     <Content />
+    {(previous || next) && (
+      <nav class="series-nav" aria-label={en ? "Articles in this series" : "Статьи серии"}>
+        {previous && (
+          <a rel="prev" href={previous.url}>
+            <small>← {en ? "Previous part" : "Предыдущая часть"} · {index}/{series.length}</small>
+            {previous.title}
+          </a>
+        )}
+        {next && (
+          <a rel="next" href={next.url}>
+            <small>{en ? "Next part" : "Следующая часть"} · {index + 2}/{series.length} →</small>
+            {next.title}
+          </a>
+        )}
+      </nav>
+    )}
   </article>
 </Base>
