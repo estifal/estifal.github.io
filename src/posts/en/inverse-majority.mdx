@@ -8,12 +8,290 @@ date: "2026-12-26T23:54:09+03:00"
 
 **If all we know is how often two people reach the same conclusion, can we tell how many underlying beliefs they disagree on?**
 
-## Abstract
+Suppose two people describe the same drawing from memory. We have a list of 40 shapes that might have appeared in the drawing.
 
-Two people compare their binary lists of length $n$ with the same random reference. Can the frequency with which their decisions agree reveal the number $d$ of disagreements in the lists? If both use a common threshold on the number of matches, distances $2j-1$ and $2j$ are indistinguishable. We find a mixture of two threshold pairs that maximizes the minimum gap between probabilities at consecutive distances. Asking both people the same strict majority question on a random subset of coordinates attains the same asymptotic gap $2/(\pi n)$.
+We ask both people the same questions and know that their answers agree with probability $95\%$.
 
-Suppose that in each trial a fresh uniform isometry of the Boolean cube is applied to both lists and hidden from the observer. The minimax number of trials for exact recovery of $d$ with error probability at most $\alpha$, for $0<\alpha\le 1/4$, is $\Theta(n^2\log(1/\alpha))$. The lower bound allows adaptive choices of arbitrary binary rules and observation of both answers.
+How many of the 40 shapes do they disagree about?
 
-In the same model with an unknown mixture of monotone self-dual rules, an agreement probability $C\ge7/8$ implies the sharp bound $d\le n(1-C)$. For ordinary majority with odd $n$, we also determine the distance at which agreement without a common sufficient reason is most likely. It is asymptotic to $\sqrt{n\log n/2}$.
+## 1. What can we infer from the probability of agreement?
+
+Write the two sets of judgments as $x,y\in\{0,1\}^n$ and let $d$ be the number of disagreements.
+
+$$
+d=\sum_{i=1}^n\mathbf 1\{x_i\ne y_i\}.
+$$
+
+If we choose one shape uniformly at random and ask whether it was in the drawing, the probability of agreement is
+
+$$
+C(d)=1-\frac dn.
+$$
+
+At $n=40$ and $C=0.95$ this gives exactly two disagreements.
+
+Now take a question from the [first post](/en/blog/agreement/). Choose two distinct shapes uniformly at random and ask whether the drawing contained either both shapes or neither of them.
+
+The answers differ if and only if exactly one of the two shapes is disputed. There are $d(n-d)$ such pairs. Hence
+
+$$
+C(d)=1-\frac{d(n-d)}{\binom n2}.
+$$
+
+Substituting the same numbers gives
+
+$$
+d(40-d)=0.05\binom{40}{2}=39.
+$$
+
+This equation has two integer solutions.
+
+$$
+\boxed{d=1\quad\text{or}\quad d=39.}
+$$
+
+If one person reverses their judgment about every shape, all their answers to these questions stay the same. Yet the number of disagreements changes from $d$ to $n-d$.
+
+So even knowing the exact probability of agreement doesn't resolve the ambiguity.
+
+## 2. Can we recover the distance from majority votes?
+
+In each trial we generate a fresh random description $Z$ of the drawing. We include each of the $n$ shapes independently with probability $1/2$.
+
+We ask both people the same question.
+
+**Does this description match yours in more than half of the positions?**
+
+A shape missing from both descriptions counts as a match. The observer learns only whether the two answers agree and never sees $Z$.
+
+It will be convenient to work with the probability of different answers
+
+$$
+D(d)=1-C(d).
+$$
+
+For $n=5$ there are only $2^5=32$ possible descriptions. We can check them all.
+
+| Disagreements $d$ | Answers differ | Answers agree |
+|---:|---:|---:|
+| 0 | 0 | 32 |
+| 1 | 12 | 20 |
+| 2 | 12 | 20 |
+| 3 | 20 | 12 |
+| 4 | 20 | 12 |
+| 5 | 32 | 0 |
+
+The probability of different answers never decreases as $d$ grows. But we still can't distinguish one disagreement from two, or three from four.
+
+Perhaps we chose the wrong threshold. Suppose each person now answers yes if their description differs from the reference in at most $r$ positions.
+
+It turns out that **for every common threshold $r$, distances $2j-1$ and $2j$ are indistinguishable**.
+
+## 3. Where does parity come from?
+
+Take two lists that differ in $d$ of the first $n-1$ positions and agree in the last one. Flip the last bit of the second list. The number of disagreements increases by one.
+
+How much does $D(d)$ change?
+
+Among the first $n-1$ positions, suppose the reference differs from the first list in $i$ disputed positions and $j$ shared ones.
+
+In each disputed position the reference matches exactly one list. So before we count the last position, the distances to the reference are
+
+$$
+i+j,\qquad d-i+j.
+$$
+
+For the last position to affect the first person's decision we need $i+j=r$. Otherwise the person is already below the threshold with room to spare, or has exceeded it.
+
+If only one decision depends on the last position, that person answers yes and no with equal probability. Changing the last position from shared to disputed leaves the probability of different answers at $1/2$.
+
+So the probability changes only if the last position decides both answers. In that case the answers used to agree every time and now they always differ.
+
+This requires
+
+$$
+i+j=r,\qquad d-i+j=r.
+$$
+
+Subtracting gives $2i=d$. There are no solutions for odd $d$.
+
+If the second person uses a different threshold $s$, we get $2i=d+r-s$. Counting the ways to choose the corresponding $i$ and $j$ positions gives the exact formula
+
+$$
+\begin{aligned}
+&D_{r,s}(d+1)-D_{r,s}(d)\\
+&\quad=\frac{1}{2^{n-1}}
+\binom d{(d+r-s)/2}
+\binom{n-1-d}{(r+s-d)/2}.
+\end{aligned}
+$$
+
+We take a binomial coefficient to be zero if the lower index is nonintegral or out of range.
+
+This suggests a way to tell consecutive distances apart. For $n=2m+1$, the threshold pair $(m,m)$ gives a positive increment for every even $d$, and $(m,m-1)$ does so for every odd $d$. It suffices to choose randomly between the two pairs, giving each a positive probability.
+
+## 4. Can we still ask both people the same question?
+
+Yes. In each trial, include each position independently with probability $1/2$ in a subset shared by both people.
+
+Ask whether the description matches theirs in more than half of the selected positions. In a tie, including an empty subset, both answer no.
+
+For $n=5$, each of the 32 descriptions now comes with 32 possible subsets.
+
+| $d$ | Different answers on the full list | Different answers on a random subset |
+|---:|---:|---:|
+| 0 | 0 of 32 | 0 of 1024 |
+| 1 | 12 of 32 | 252 of 1024 |
+| 2 | 12 of 32 | 392 of 1024 |
+| 3 | 20 of 32 | 512 of 1024 |
+| 4 | 20 of 32 | 632 of 1024 |
+| 5 | 32 of 32 | 772 of 1024 |
+
+For example, if the lists disagree in two positions, the subset might contain only one of them. The parity of the original distance no longer determines the parity of the number of disputed positions in the vote.
+
+For general $n$, put
+
+$$
+c_j=\frac{\binom{2j}{j}}{4^j}.
+$$
+
+This is the probability of getting equal numbers of heads and tails in $2j$ tosses of a fair coin.
+
+To see where the binomial coefficients come from, score a match as one point, a mismatch as minus one, and a skipped position as zero. These three outcomes have probabilities $1/4$, $1/4$ and $1/2$, respectively.
+
+This is also the distribution of the number of heads in two coin tosses minus one. In particular, the probability of scoring zero in total over $j$ positions is $c_j$.
+
+As before, change the last position from shared to disputed. Before counting it, suppose the first person scores $R$ on the $\ell=n-1-d$ shared positions and $S$ on the $d$ disputed ones. The second person's scores are $R$ and $-S$.
+
+The last position must be selected and must decide both answers. This requires both $R+S$ and $R-S$ to lie in $\{0,1\}$. Since they have the same parity, they must be equal. Thus $S=0$ and $R\in\{0,1\}$.
+
+The scores on the shared and disputed positions are independent, so
+
+$$
+\begin{aligned}
+D(d+1)-D(d)
+&=\frac12 c_d\Pr(R\in\{0,1\})\\
+&=\frac12 c_d\,c_\ell\left(1+\frac{\ell}{\ell+1}\right).
+\end{aligned}
+$$
+
+Cancelling factorials gives
+
+$$
+\boxed{D(d+1)-D(d)=c_d\,c_{n-d}.}
+$$
+
+All increments are strictly positive. Since $D(0)=0$, we have
+
+$$
+D(d)=\sum_{j=0}^{d-1}c_jc_{n-j}.
+$$
+
+Each possible distance now has its own probability. For instance, if that probability is $1/2$ at $n=5$, then $d=3$.
+
+## 5. How many questions do we need?
+
+So far we've assumed that we know the probability itself. After $T$ independent trials, all we have is the observed fraction $\widehat D$ of different answers.
+
+Choose the distance whose theoretical probability is closest to the observed frequency.
+
+$$
+\widehat d\in\arg\min_{0\leq j\leq n}
+|\widehat D-D(j)|.
+$$
+
+Let $\gamma_n$ be the smallest gap between consecutive probabilities. Stirling's formula gives $c_j\sim 1/\sqrt{\pi j}$. The hardest distances to distinguish are near $n/2$, where
+
+$$
+\gamma_n=\min_{0\leq d<n}c_dc_{n-d}
+\sim\frac{2}{\pi n}.
+$$
+
+If we get $d$ wrong, the observed frequency must differ from the true probability by at least $\gamma_n/2$. By Hoeffding's inequality,
+
+$$
+\Pr(\widehat d\ne d)
+\leq 2\exp\left(-\frac{T\gamma_n^2}{2}\right).
+$$
+
+So for a fixed error probability, order $n^2$ questions suffice.
+
+Could we ask substantially fewer questions by choosing each question based on previous answers?
+
+That depends on what the observer sees. If the observer can pick a particular shape and keep track of the shapes already covered, $n$ questions suffice.
+
+In the paper we consider a model in which each round starts with a fresh uniform random permutation applied to both lists. Then, independently in each position, both bits are flipped together with probability $1/2$. The observer never sees the transformation. It preserves the number of disagreements.
+
+In this model, the worst-case number of trials necessary and sufficient for exact recovery with error probability at most $\alpha$, where $0<\alpha\leq 1/4$, is
+
+$$
+\boxed{T=\Theta\left(n^2\log\frac1\alpha\right).}
+$$
+
+The lower bound holds even if the observer sees both answers and can choose arbitrary Boolean functions for the two people based on the entire history.
+
+## 6. What if we don't know the rule?
+
+Return to the 40 shapes and keep the random transformation from the previous section. Suppose we know only that both people use the same monotone rule $f$, chosen independently of the transformation in each trial, and that
+
+$$
+f(1-x)=1-f(x).
+$$
+
+Such a rule is called self-dual. Majority on an odd number of positions is self-dual. The question about equality of two bits in the first section keeps its answer when all the bits flip, so it fails this condition.
+
+In the paper we prove the following sharp bound, even when the probabilities of choosing the various rules are unknown.
+
+$$
+\boxed{C\geq\frac78\quad\Longrightarrow\quad d\leq n(1-C).}
+$$
+
+At $95\%$ agreement there are **at most two disagreements out of 40**. We can't lower the bound. Asking about one random shape gave us exactly $95\%$ agreement at distance two.
+
+## 7. Does agreement have the same explanation at distances one and two?
+
+Look back at the first table. For five premises and a majority vote on the whole list, distances one and two both give 20 agreements out of 32.
+
+In the [first post](/en/blog/agreement/) we saw that with a single disagreement, the shared premises suffice for every common conclusion. What happens with two disagreements?
+
+The two people share three positions. For these to guarantee a yes, all three must match the reference. For a no, all three must differ from it. In either case we can fill the two disputed positions arbitrarily.
+
+So the shared premises suffice in $2\cdot 2^2=8$ cases out of 32.
+
+| Disagreements | Shared premises suffice | Answers agree despite insufficient shared premises | Total agreements |
+|---:|---:|---:|---:|
+| 1 | 20 | 0 | 20 |
+| 2 | 8 | 12 | 20 |
+
+For general odd $n$, score each match with the reference as one point and each mismatch as minus one. Let $R$ be the first person's score on the shared positions and $S$ their score on the disputed positions.
+
+The two totals are $R+S$ and $R-S$. They have the same sign when $|R|>|S|$. For the shared premises to determine the answer under every possible completion, we need exactly $|R|>d$.
+
+So the probability of agreement without a common sufficient reason is
+
+$$
+U_n(d)=\Pr\bigl(|S|<|R|<d\bigr).
+$$
+
+In the [previous post](/en/blog/monotone-agreement/) the number of disagreements was random. For majority on an odd number of premises, conditioning on exactly $d$ disagreements gives us $U_n(d)$. By the law of total probability,
+
+$$
+H_p(\mathrm{Maj}_n)=
+\sum_{d=0}^n \binom nd p^d(1-p)^{n-d}U_n(d).
+$$
+
+There we fixed $p$ and looked for the best rule. Now we'll fix the majority rule and ask which distance maximizes $U_n(d)$.
+
+With few disagreements, the shared premises usually suffice. With too many disagreements, the answers themselves often differ.
+
+In the paper we show that as $n$ tends to infinity through odd values,
+
+$$
+\boxed{d_*\sim\sqrt{\frac{n\log n}{2}}.}
+$$
+
+At this distance $d_*/n\to 0$ while $U_n(d_*)\to 1$.
+
+Two people can share almost all their beliefs, almost always reach the same conclusion, and almost always need some of the few premises they disagree on to justify it.
 
 [Full paper in English (PDF, 11 pages)](/papers/inverse-majority/en.pdf) · [Русский PDF](/papers/inverse-majority/ru.pdf) · [Source and verification code (GitHub)](https://github.com/estifal/papers/tree/d1331bb600a798d41b32bd27af6a1d6ef1486003/inverse-majority)

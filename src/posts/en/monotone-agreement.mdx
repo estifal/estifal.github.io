@@ -8,12 +8,263 @@ date: "2026-12-26T23:54:09+03:00"
 
 **Which rule of reasoning would let two people agree as often as possible when their shared premises alone cannot justify their conclusion?**
 
-## Abstract
+In the [previous post](/en/blog/agreement/) I split the probability of agreement into two terms.
 
-Two people can reach the same conclusion even when their shared premises do not suffice to establish it. We represent the premises by a binary vector and the decision rule by a monotone Boolean function. The first vector is uniform on $\{0,1\}^n$. To obtain the second, we flip each bit independently with probability $p$. How large can the probability be that the outputs agree and the shared coordinates fail to determine them?
+$$
+C=C_{\mathrm{shared}}+C_{\mathrm{different}}.
+$$
 
-For fixed $0<p<1/2$ and all sufficiently large $n$, every maximizer is, up to duality, one of two adjacent Hamming weight thresholds. If the output must be one on exactly half the inputs, every maximizer is a weighted majority with one distinguished coordinate. We locate its weight up to two explicit choices. The two optima tend to $1$ and $1-p$, respectively. We determine their gaps from these limits with exponentially small relative error.
+In the first case, the premises both people accept suffice to justify their conclusion. In the second, each person needs at least one premise that the other considers false.
 
-Under balance at $p=1/2$, ordinary majority with a balanced tie rule is optimal. For odd $n$ we determine the asymptotic size of the first increase in $p$ at which majority loses optimality. For $s=2p-1\in[n^{-A},1]$ and fixed $A>0$, the balanced optimum falls short of $1/2$ by order $(\log n)\min\{1,s\log n\}/n$.
+Which decision rule maximizes the second probability?
+
+## 1. When do the shared premises suffice?
+
+Suppose two people take a majority vote over three propositions. Each believes that two of them are true.
+
+$$
+X=(1,1,0),\qquad Y=(1,0,1).
+$$
+
+Both answer yes when asked whether most propositions are true. Yet they agree only on the first proposition. If the other two were false, the answer would be no.
+
+In general, write the decision rule as
+
+$$
+f\colon\{0,1\}^n\to\{0,1\}.
+$$
+
+Fix the coordinates where $X$ and $Y$ agree and let the others take arbitrary values. If the two people disagree on $d$ premises, this gives us $2^d$ possible inputs.
+
+**The shared premises suffice if and only if the function takes the same value on all these inputs.**
+
+For a monotone function we only need to check two of them.
+
+Monotonicity means that replacing any number of zeros with ones can only change the answer from zero to one. Fill all the disputed positions first with zeros, then with ones. This gives us the coordinatewise minimum and maximum
+
+$$
+L=X\wedge Y,\qquad U=X\vee Y.
+$$
+
+Every possible completion $z$ satisfies
+
+$$
+f(L)\leq f(z)\leq f(U).
+$$
+
+So the shared premises suffice for a yes if $f(L)=1$ and for a no if $f(U)=0$.
+
+## 2. Which probability are we maximizing?
+
+In the previous post we fixed the two people's beliefs and chose a question at random. This time we'll fix the question $f$ and let the beliefs vary.
+
+Choose $X$ uniformly from $\{0,1\}^n$. To obtain $Y$, flip each bit of $X$ independently with probability $p$.
+
+The probability we're interested in is
+
+$$
+H_p(f)=\Pr\bigl(f(X)=f(Y),\ f(L)\ne f(U)\bigr).
+$$
+
+Its complement consists of three mutually exclusive events. Either the answers differ, or the shared ones suffice for a yes, or the shared zeros suffice for a no.
+
+$$
+\begin{aligned}
+1-H_p(f)={}&\Pr(f(X)\ne f(Y))\\
+&+\Pr(f(L)=1)\\
+&+\Pr(f(U)=0).
+\end{aligned}
+$$
+
+For majority on three premises we can calculate $H_p$ directly.
+
+We know from the [first post](/en/blog/agreement/) that we need at least two disagreements. If all three premises are disputed, each person has the opposite majority to the other.
+
+That leaves exactly two disagreements. In the two disputed positions, the first person is equally likely to have $00$, $01$, $10$ or $11$. Only in the middle two cases does the one shared vote decide the outcome for both people, even though it doesn't constitute a majority on its own.
+
+It follows that
+
+$$
+H_p(f)=\frac12\binom32p^2(1-p)
+=\frac32p^2(1-p).
+$$
+
+At $p=1/2$ this gives $3/16$. How close to one can we get if we increase $n$ and choose $f$ ourselves?
+
+## 3. How to get arbitrarily close to one
+
+Fix $0<p<1/2$. Let $|x|$ denote the number of ones in $x$.
+
+The probability that both people believe a given proposition is true is
+
+$$
+a=\Pr(X_i=Y_i=1)=\frac{1-p}{2}.
+$$
+
+The probability that both believe it is false is the same. By the law of large numbers we get the following limiting proportions.
+
+| Input | Fraction of ones as $n\to\infty$ | At $p=1/4$ |
+|---|:---:|---:|
+| Ones shared by both, $L$ | $(1-p)/2$ | 37.5% |
+| First person, $X$ | $1/2$ | 50% |
+| Second person, $Y$ | $1/2$ | 50% |
+| Ones held by either person, $U$ | $(1+p)/2$ | 62.5% |
+
+Suppose each person answers yes if they believe more than $40\%$ of the propositions are true.
+
+At $p=1/4$, each person will almost certainly have enough ones to answer yes when $n$ is large. The ones they share will almost certainly fall short.
+
+More generally, choose any threshold $q$ such that
+
+$$
+\frac{1-p}{2}<q<\frac12
+$$
+
+and set $f(x)=\mathbf 1\{|x|>qn\}$. Then
+
+$$
+\boxed{\lim_{n\to\infty}H_p(f)=1.}
+$$
+
+For comparison, if both people always answer yes, the probability of agreement is one but $H_p(f)=0$. They don't need any premises to justify that answer.
+
+## 4. What if yes and no have to be equally likely?
+
+The previous solution has a drawback. I can predict each person's answer almost perfectly before learning anything about their beliefs.
+
+Let's require the answer to be yes on exactly half of all possible inputs.
+
+$$
+\Pr(f(X)=1)=\frac12.
+$$
+
+We call such a rule balanced. The simplest balanced rule bases the decision entirely on the first premise.
+
+$$
+f(x)=x_1.
+$$
+
+The answers agree with probability $1-p$. But whenever they agree, the first premise alone is a common sufficient reason. So $H_p(f)=0$.
+
+**Changing the rule on a vanishing fraction of inputs is enough to raise $H_p$ from zero to almost $1-p$.**
+
+Take the same threshold $q$ as before, put $k=\lfloor qn\rfloor$ and consider the function
+
+$$
+g_k(x)=
+\begin{cases}
+0,& |x|\leq k,\\
+x_1,& k<|x|<n-k,\\
+1,& |x|\geq n-k.
+\end{cases}
+$$
+
+This function is monotone. It's balanced because $g_k(1-x)=1-g_k(x)$.
+
+Return to the table with $p=1/4$ and take $q=0.4$.
+
+Each person has close to $50\%$ ones. With probability tending to one, their decisions are still $X_1$ and $Y_1$.
+
+But $L$ has about $37.5\%$ ones and $U$ about $62.5\%$. So with probability tending to one, $g_k(L)=0$ and $g_k(U)=1$ whatever the first premise says.
+
+We've changed the rule on inputs that rarely occur as either person's actual beliefs but arise almost every time we check whether their shared premises suffice.
+
+Hence
+
+$$
+\boxed{\lim_{n\to\infty}H_p(g_k)=1-p.}
+$$
+
+## 5. Why can't we do better?
+
+For any balanced rule and $0<p<1/2$, even the probability of ordinary agreement is at most $1-p$.
+
+To see this, encode the answers as $-1$ and $1$ by setting $F=2f-1$. Then
+
+$$
+\Pr(f(X)=f(Y))=\frac{1+\mathbb E[F(X)F(Y)]}{2}.
+$$
+
+For one premise, the product of the two signs is $1$ with probability $1-p$ and $-1$ with probability $p$. Its expectation is $\rho=1-2p$. For a product over $j$ distinct premises, independence gives $\rho^j$.
+
+We can expand any function on the Boolean cube in products of this form.
+
+$$
+F(x)=\sum_{S\subseteq\{1,\ldots,n\}}
+a_S\prod_{i\in S}(2x_i-1).
+$$
+
+Why does this work? There are exactly $2^n$ such products and they are pairwise orthogonal. If we multiply two distinct products, at least one independent sign occurs only once, so the expectation is zero.
+
+Balance gives $a_\varnothing=\mathbb E F(X)=0$. The sum of the squared coefficients is $\mathbb E[F(X)^2]=1$.
+
+For the same reason, only terms with matching sets $S$ survive when we compute $\mathbb E[F(X)F(Y)]$. Therefore
+
+$$
+\mathbb E[F(X)F(Y)]
+=\sum_{S\ne\varnothing}a_S^2\rho^{|S|}
+\leq\rho.
+$$
+
+Substitution gives
+
+$$
+H_p(f)\leq\Pr(f(X)=f(Y))\leq 1-p.
+$$
+
+We didn't even need monotonicity for this upper bound.
+
+## 6. Which rule is optimal for a finite number of premises?
+
+An entire interval of thresholds $q$ gave us the same limit. For a fixed $n$, the choice of threshold matters.
+
+In the paper we show that for fixed $0<p<1/2$ and all sufficiently large $n$, every optimal balanced monotone rule is exactly $g_k$ up to a permutation of the premises.
+
+This is a weighted majority. Give the first premise weight $n-2k$ and each of the others weight one. A yes requires at least $n-k$ votes.
+
+Without balance, the optimum is a simple threshold $f_k(x)=\mathbf 1\{|x|>k\}$ or its dual $1-f_k(1-x)$.
+
+In both problems it suffices to compare two adjacent values of $k$. Let $r_c$ be the nearest integer to
+
+$$
+\frac{n\log(1+p)-\log c}{\log(1+p)-\log(1-p)}.
+$$
+
+Then $k\in\{r_c-1,r_c\}$, where $c=2$ without balance and $c=2(1-2p)$ with balance.
+
+For example, at $p=1/4$ and $n=512$, we get the following values for the balanced rule.
+
+| $k$ | Weight of the first premise | $H_p(g_k)$ |
+|---:|---:|---:|
+| 223 | 66 | 0.746516 |
+| 224 | 64 | 0.746507 |
+
+This compares two candidates. The proof gives no explicit value of $n$ beyond which we can rule out all other candidates.
+
+## 7. When is ordinary majority optimal?
+
+At $p=1/2$ the two sets of beliefs are independent. Every balanced rule gives agreement with probability $1/2$. All that remains is to minimize
+
+$$
+\Pr(f(L)=1)+\Pr(f(U)=0).
+$$
+
+Take an input $x$ with $j$ ones. Setting $f(x)=1$ contributes $\Pr(L=x)$ to the sum. Setting $f(x)=0$ contributes $\Pr(U=x)$.
+
+Each bit of $L$ is one with probability $1/4$ and each bit of $U$ with probability $3/4$. Thus
+
+$$
+\frac{\Pr(L=x)}{\Pr(U=x)}
+=\frac{(1/4)^j(3/4)^{n-j}}{(3/4)^j(1/4)^{n-j}}
+=3^{n-2j}.
+$$
+
+For $j>n/2$ we should answer yes, and for $j<n/2$ we should answer no. In a tie, we can assign yes to any half of the inputs with equal numbers of zeros and ones.
+
+The resulting rule is already monotone and balanced. So **ordinary majority is optimal for independent beliefs**.
+
+For $p>1/2$ the picture changes again. At $p=1$ and odd $n$, majority always gives opposite answers. Yet for any fixed $p>1/2$, the maximum of $H_p$ over balanced monotone rules falls short of $1/2$ by only order $(\log n)/n$.
+
+In the [next post](/en/blog/inverse-majority/) we'll turn the question around. If we know how often two people reach the same conclusion, what can we infer about the number of premises they disagree on?
 
 [Full paper in English (PDF, 12 pages)](/papers/monotone-agreement/en.pdf) · [Русский PDF](/papers/monotone-agreement/ru.pdf) · [Source and verification code (GitHub)](https://github.com/estifal/papers/tree/d1331bb600a798d41b32bd27af6a1d6ef1486003/monotone-agreement)
