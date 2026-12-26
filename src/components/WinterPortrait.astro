@@ -1,0 +1,60 @@
+---
+const { en } = Astro.props;
+---
+<div class="globe">
+  <img
+    src="/andrei-winter.jpg"
+    alt={en ? "Andrei Strokov in a Santa hat" : "Андрей Строков в новогоднем колпаке"}
+    width="683" height="1024" fetchpriority="high"
+  />
+  <svg viewBox="0 0 480 360" aria-hidden="true">
+    <defs>
+      <linearGradient id="brass">
+        <stop stop-color="#b77532" />
+        <stop offset=".4" stop-color="#ffe4a0" />
+        <stop offset="1" stop-color="#ca8637" />
+      </linearGradient>
+      <g id="fir">
+        <path fill="#925534" d="M-7 0v-30H7V0z"/>
+        <path fill="#154940" d="M0-120L-55-15Q0 3 55-15Z"/>
+        <path fill="#196454" d="M0-143L-45-49Q0-34 45-49Z"/>
+        <path fill="#278168" d="M0-162L-33-83Q0-70 33-83Z"/>
+        <path d="M-24-103Q0-78 27-98M-36-66Q0-41 37-68M-46-34Q0-6 46-34" fill="none" stroke="#ffd484" stroke-width="2"/>
+        <path fill="#ffc34c" d="M0-184L5-173L17-172L8-164L10-152L0-158L-10-152L-8-164L-17-172L-5-173Z"/>
+        {[[0,-91],[-23,-60],[22,-59],[-31,-28],[0,-21],[32,-28]].map(([x,y],i) =>
+          <circle cx={x} cy={y} r="5" fill={i%2 ? "#ffce54" : "#ff5942"}/>)}
+      </g>
+    </defs>
+    <circle cx="240" cy="158" r="151" fill="none" stroke="url(#brass)" stroke-width="4"/>
+    <path d="M147 280H333L354 320H126Z" fill="#184e45"/>
+    <path d="M146 282H334M126 321H354" stroke="url(#brass)" stroke-width="9" stroke-linecap="round"/>
+    <path d="M198 302h24m36 0h24m-42-10v20m-9-15l18 10m0-10l-18 10" stroke="#ffdf92" stroke-linecap="round" stroke-width="2"/>
+    <use href="#fir" transform="translate(375 325)"/>
+    <use href="#fir" transform="translate(113 323) scale(.63)"/>
+    {[[51,146,1],[110,51,.7],[415,91,1.1],[449,193,.6],[65,214,.45]].map(([x,y,s]) =>
+      <path transform={'translate('+x+' '+y+') scale('+s+')'} fill="#f3b443" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15"/>)}
+  </svg>
+</div>
+<style>
+  .globe {
+    position: relative;
+    width: min(100%, 480px);
+    margin: auto;
+    aspect-ratio: 4/3;
+  }
+  img {
+    position: absolute;
+    top: 2.22%;
+    left: 18.75%;
+    width: 62.5%;
+    height: 83.333%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 8%;
+    box-shadow: 0 8px 36px #13594318;
+  }
+  svg { position: absolute; inset: 0; width: 100%; }
+  @media (max-width: 720px) {
+    .globe { margin-top: 20px; max-width: 360px; }
+  }
+</style>

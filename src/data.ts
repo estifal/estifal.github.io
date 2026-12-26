@@ -1,3 +1,4 @@
+export const winter = true;
 const files = import.meta.glob("./posts/*/*.{md,mdx}", {
   eager: true,
 }) as Record<string, any>;

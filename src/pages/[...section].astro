@@ -1,6 +1,7 @@
 ---
 import Resume from "../components/Resume.astro";
-import { articles } from "../data";
+import WinterPortrait from "../components/WinterPortrait.astro";
+import { articles, winter } from "../data";
 import Base from "../layouts/Base.astro";
 import Articles from "../components/Articles.astro";
 import Surface from "../components/Surface.astro";
@@ -19,8 +20,8 @@ const { en, section } = Astro.props;
 const home = en ? "/en/" : "/";
 const hasPosts = articles(en).length > 0;
 const intro = en
-  ? "I build machine learning and optimization systems."
-  : "Занимаюсь машинным обучением и оптимизацией.";
+  ? "I lead the teams that build pricing algorithms and software at X5 Group."
+  : "В X5 Group руковожу командами, которые разрабатывают алгоритмы и сервисы ценообразования.";
 const blog = en ? "Blog" : "Блог";
 const title = section ? blog : en ? "Andrei Strokov — ML Engineer" : "Андрей Строков — ML Engineer";
 ---
@@ -66,7 +67,7 @@ const title = section ? blog : en ? "Andrei Strokov — ML Engineer" : "Андр
           </a>
         </div>
       </div>
-      <Surface />
+      {winter ? <WinterPortrait {en} /> : <Surface />}
     </div>
   )}
   {(section || hasPosts) && (
