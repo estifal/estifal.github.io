@@ -261,6 +261,24 @@ article h1 {
   margin: 25px 0 16px;
   font-size: clamp(34px, 4vw, 50px);
 }
+.series-label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  margin-top: 25px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.series-label strong {
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--peach);
+  color: var(--fg);
+}
+.series-label + h1 {
+  margin-top: 10px;
+}
 article h2 {
   margin: 40px 0 14px;
   font-size: 28px;
