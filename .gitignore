@@ -1,5 +1,45 @@
+# Astro, Vite и npm
 node_modules/
 dist/
 .astro/
-.DS_Store
+.vite/
+.npm/
+*.tsbuildinfo
+.eslintcache
+*.log
+
+# Локальные настройки и переменные окружения
 .env*
+!.env.example
+!.env.*.example
+/MEMORY.md
+
+# Редакторы и служебные файлы ОС
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Черновики, временные файлы и отчёты тестов
+/drafts/
+/tmp/
+/coverage/
+/playwright-report/
+/test-results/
+
+# Архивы, кроме исходников, опубликованных вместе со статьями
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tar.xz
+!/public/papers/*/sources.zip

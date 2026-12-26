@@ -1,5 +1,5 @@
 ---
-import { existsSync } from "node:fs";
+import Resume from "../components/Resume.astro";
 import { articles } from "../data";
 import Base from "../layouts/Base.astro";
 import Articles from "../components/Articles.astro";
@@ -18,7 +18,6 @@ export function getStaticPaths() {
 const { en, section } = Astro.props;
 const home = en ? "/en/" : "/";
 const hasPosts = articles(en).length > 0;
-const hasResume = existsSync("public/resume.pdf");
 const intro = en
   ? "I build machine learning and optimization systems."
   : "Занимаюсь машинным обучением и оптимизацией.";
@@ -62,11 +61,9 @@ const title = section ? blog : en ? "Andrei Strokov — ML Engineer" : "Андр
               </svg>
             </span>
           </a>
-          {hasResume && (
-            <a class="github resume" href="/resume.pdf" type="application/pdf">
-              {en ? "Résumé" : "Резюме"} <small>PDF</small>
-            </a>
-          )}
+          <a class="github resume" href="#resume">
+            {en ? "Résumé" : "Резюме"} <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
       <Surface />
@@ -87,6 +84,7 @@ const title = section ? blog : en ? "Andrei Strokov — ML Engineer" : "Андр
       )}
     </section>
   )}
+  {!section && <Resume {en} />}
 </Base>
 
 <style>
@@ -104,10 +102,5 @@ const title = section ? blog : en ? "Andrei Strokov — ML Engineer" : "Андр
   }
   .profile-links .resume:hover {
     box-shadow: inset 0 0 0 1px var(--accent);
-  }
-  .resume small {
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.06em;
   }
 </style>
