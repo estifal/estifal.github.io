@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#7953ce"/>
+      <stop offset="1" stop-color="#191138"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)" stroke="#180e36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#sky)" stroke="none" d="M0 0h64v64H0z"/>
+    <path fill="#ff854e" d="M4 69Q6 51 30 50T61 69"/>
+    <path fill="#fff5ec" d="M13 55Q24 47 49 53L40 65Z"/>
+    <path fill="#efa3c5" d="M10 31C8 16 17 4 33 4S56 17 56 33C56 47 48 57 37 57Q22 57 16 44C7 44 3 33 10 31Z"/>
+    <path stroke-width="2.6" d="M15 14h12M12 20l15 1M10 26l10 1M10 32l10 1M9 38l15 1M16 44l13 1M21 50l10 1"/>
+    <path fill="#fffaff" d="M22 28h15c0 12-15 11-15 0Zm21 0h12c0 11-12 11-12 0Z"/>
+    <path stroke-width="4" d="M31 31v.1M49 31v.1"/>
+    <path fill="none" d="m40 35 1 5m-5 7h6"/>
+    <path stroke="#ffd4e6" stroke-width="4" d="m43 12 3 3"/>
+  </g>
+</svg>
