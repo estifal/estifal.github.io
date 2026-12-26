@@ -1,10 +1,8 @@
 ---
 title: "Sharp bounds for theorem survival under random axiom deletion"
-description: "What determines the probability that a theorem remains provable after we delete 30 of 100 axioms?"
+description: "How much of a theory survives the loss of a random set of axioms?"
 date: "2026-12-26"
 ---
-
-import TheoremSurvival from '../../components/TheoremSurvival.astro';
 
 **Andrei Strokov and ChatGPT (OpenAI)** · Preprint
 
@@ -16,52 +14,4 @@ We determine the smallest possible loss probability for every feasible profile $
 
 A related argument determines, at each Hamming weight, the maximum number of satisfying assignments of a width-$d$ CNF on $dr-1$ variables with no solution below weight $r$. We also characterize which loss patterns under replacement are compatible with given deletion outcomes.
 
-[Full paper in English (PDF, 11 pages)](/papers/theorem-survival/en.pdf) · [Русский PDF](/papers/theorem-survival/ru.pdf) · [Source and verification code (GitHub)](https://github.com/estifal/papers/tree/651fd258105975d4fce5e5ea3c56f72be0460f0d/theorem-survival) · [ZIP](https://github.com/estifal/papers/releases/download/theorem-survival-v1/sources.zip)
-
-The [section on the use of AI](/papers/theorem-survival/en.pdf#page=10) describes how ChatGPT and Codex helped formulate the problem, develop and check proofs, and draft the manuscript.
-
-<details>
-<summary style={{ cursor: 'pointer' }}><strong>Interactive example with two theorems and 100 axioms</strong></summary>
-
-Suppose we cross out 30 of 100 axioms at random. A theorem needs at least ten distinct axioms, and ten suffice. Even if someone deliberately picked nine axioms to spoil the proof, we could still find ten among the remaining axioms that would do the job. A well-chosen set of ten deletions, however, can destroy entailment.
-
-How much risk do we run with 30 random deletions? Take a hundred distinct propositional variables as axioms. Deleting an axiom leaves its variable free to be true or false. Consider two statements.
-
-- **A.** At least ten variables are true, including at least one of the first ten.
-- **B.** Partition the variables into ten groups of ten. All members of at least one group are true.
-
-Move the slider. Both theorems survive any nine deletions. Beyond that point, their chances start to diverge.
-
-<TheoremSurvival en />
-
-To lose A when deleting 30 axioms, we have to erase all ten designated variables. That leaves 70 variables, none of them designated. To lose B, it suffices to hit every group at least once. These observations let us count the bad sets exactly.
-
-After 30 deletions, A survives with probability **99.999826%** and B with probability **21.580620%**. These are the sharp endpoints, rounded to six decimal places. Every other theorem with the same profile lies between them.
-
-## What determines survival?
-
-A **support** is a set of axioms sufficient to prove the theorem, with the background theory held fixed. Even if the proof we know breaks down, another support may still yield a proof.
-
-Let $r$ be the fewest deletions that can destroy entailment. For each $i < r$, delete $i$ axioms and find the size of the smallest surviving support. Maximize this size over all ways of choosing the deleted axioms. Call the result $d_i$. It tells us how many axioms we may need in the worst case.
-
-The profiles of A and B agree. Both have $r=10$ and all ten values of $d_i$ equal ten. The difference in survival comes from how the supports overlap.
-
-## Sharp bounds
-
-Suppose we delete each axiom independently with probability $p$. A support of size $d$ stays intact with probability $(1-p)^d$. When the $n$ axioms can accommodate disjoint supports of all the prescribed sizes, that is, $n\geq D=\sum_{i=0}^{r-1} d_i$, the largest possible probability of **loss** is
-
-$$
-\prod_{i=0}^{r-1}\bigl(1-(1-p)^{d_i}\bigr).
-$$
-
-For disjoint supports the formula follows from independence. We prove that no family of supports with the same profile gives a larger loss probability. In fact, the same disjoint supports maximize loss for every fixed number of deletions, the experiment shown above.
-
-With one axiom too few for disjoint supports, three intersecting supports can take the place of two disjoint ones. The paper gives the exact construction for $n=D-1$. We determine the minimum loss probability for every feasible profile. The general maximum for $n < D-1$ remains open.
-
-## What if we replace an axiom?
-
-Suppose we replace one axiom with its negation in classical logic. If the theorem follows both from the original system and from the modified one, proof by cases establishes it without that axiom. So deleting a single axiom and negating it give the same answer to the survival question for an original theorem.
-
-For several axioms we need to check every combination of signs. For example, $A$ and $B$ together entail $A\leftrightarrow B$. Negating both still gives the equivalence. Deleting both leaves an empty set of premises from which the equivalence no longer follows.
-
-</details>
+[Full paper in English (PDF, 11 pages)](/papers/theorem-survival/en.pdf) · [Русский PDF](/papers/theorem-survival/ru.pdf) · [Source and verification code (GitHub)](https://github.com/estifal/papers/tree/651fd258105975d4fce5e5ea3c56f72be0460f0d/theorem-survival) · [ZIP](https://github.com/estifal/papers/releases/download/theorem-survival-v1/sources.zip) · [Use of AI](/papers/theorem-survival/en.pdf#page=10)
