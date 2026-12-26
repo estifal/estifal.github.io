@@ -24,14 +24,30 @@ const next = index >= 0 ? series[index + 1] : undefined;
       ← {en ? "Blog" : "Блог"}
     </a>
     {index >= 0 && (
-      <div class="series-label">
-        <strong>
-          {en
-            ? `Part ${index + 1} of ${series.length}`
-            : `Часть ${index + 1} из ${series.length}`}
-        </strong>
-        <span>{en ? "Agreement and disagreement" : "Согласие и разногласия"}</span>
-      </div>
+      <details class="series-menu">
+        <summary>
+          <strong>
+            {en
+              ? `Part ${index + 1} of ${series.length}`
+              : `Часть ${index + 1} из ${series.length}`}
+          </strong>
+          <span>
+            {en ? "Agreement and disagreement" : "Согласие и разногласия"}
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </summary>
+        <ol>
+          {series.map((part) => (
+            <li>
+              <a href={part.url} aria-current={part.slug === slug ? "page" : undefined}>
+                {part.title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
     )}
     <h1>{title}</h1>
     <time datetime={date}>{dateText(date, en)}</time>
