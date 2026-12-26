@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#7953ce"/>
+      <stop offset="1" stop-color="#191138"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)" stroke="#180e36" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#sky)" stroke="none" d="M0 0h64v64H0z"/>
+    <path fill="#f3a5cc" d="M8 28 6 8Q6 4 10 6L26 16Q34 14 41 16L54 5Q57 3 57 7L56 14L51 17L56 19L55 28C65 45 53 57 34 58C12 59-2 47 8 28Z"/>
+    <path fill="#a25699" stroke="none" d="m11 12 9 7-8 4Zm41-1-7 7 4 1Z"/>
+    <path stroke-width="2.6" d="m8 26 12 1M6 32l7 1M5 38l9 1M6 44l13 1M10 50l12 1"/>
+    <path fill="#fff9f5" d="M15 31h16c0 14-16 14-16 0Zm22 0h16c0 14-16 14-16 0Z"/>
+    <path stroke-width="5" d="M25 32v4m22-4v4"/>
+    <path fill="#180e36" d="M31 43h6l-3 3Z"/>
+    <path fill="none" stroke-width="2.5" d="M34 46q-1 5-6 3m6-3q1 5 6 3"/>
+    <path stroke="#fff1df" stroke-width="2.5" d="m49 45 13-3m-13 7 11 3"/>
+    <path stroke="#ffdced" stroke-width="3.5" d="m40 21 4 2"/>
+  </g>
+</svg>
