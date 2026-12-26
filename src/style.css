@@ -101,7 +101,6 @@ header {
 nav,
 .logo,
 .opts,
-.github,
 footer,
 .sectionhead,
 .articles a,
@@ -191,25 +190,6 @@ em {
   max-width: 475px;
   font-size: clamp(17px, 1.42vw, 19px);
   line-height: 1.65;
-}
-.github {
-  background: var(--fg);
-  color: var(--bg);
-  gap: 10px;
-  width: fit-content;
-  font-size: 15px;
-  font-weight: 700;
-  border-radius: 10px;
-  padding: 11px 20px;
-}
-.github span {
-  font-size: 18px;
-  line-height: 1;
-}
-.github:hover {
-  transform: translateY(-2px);
-  color: var(--bg);
-  background: var(--accent);
 }
 canvas {
   width: 100%;
@@ -391,9 +371,6 @@ article pre,
   }
   .intro p {
     font-size: 16px;
-  }
-  .github {
-    padding: 10px 16px;
   }
   .surface {
     width: min(93%, 385px);
