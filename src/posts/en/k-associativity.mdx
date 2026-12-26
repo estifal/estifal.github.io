@@ -1,49 +1,17 @@
 ---
 title: "Class sizes and the concentration of equivalent pairs under k-associativity"
-description: "For 1,024 letters and k = 15, 97% of parenthesizations have no equivalent alternative. Yet the average is about 753 alternatives per parenthesization."
+description: "How does k affect the probability of finding an equivalent parenthesization and the number of such alternatives?"
 date: "2026-12-26"
 ---
 
 **Andrei Strokov and ChatGPT (OpenAI)** · Preprint
 
+## Abstract
+
+A uniform parenthesization of $N$ letters belongs to a $k$-associativity class of size $S$. We prove that the probability of having an alternative changes scale at $k=\log_2 N$, whereas the moment of order $s>0$ of the number of alternatives changes scale at $(1+s)\log_2 N$. In a sparse regime we obtain a relative approximation by a Conway–Maxwell–Poisson series. The proof uses a cyclic shift of the components of a plane forest to evaluate the average fraction of admissible degree sequences.
+
+When $x=N2^{-k/2}\to\infty$ and $kx=o(\sqrt N)$, the logarithm of the number of alternatives for a uniform distinct equivalent pair has a Gaussian limit after centering and scaling. We deduce a quantile formula for the smallest set of parenthesizations containing both endpoints of a prescribed fraction of the pairs. For $N=4^r$ and $k=3r$, half the pairs can be retained using a fraction $N^{-(3/4+o(1))N^{1/4}}$ of all parenthesizations, and the leading constant is optimal.
+
 [Full paper in English (PDF, 12 pages)](/papers/k-associativity/en.pdf) · [Русский PDF](/papers/k-associativity/ru.pdf) · [Source and verification code (GitHub)](https://github.com/estifal/papers/tree/40aa28c77745af466b125f6ca5b44b1704f4df55/k-associativity) · [ZIP](https://github.com/estifal/papers/releases/download/k-associativity-v1/sources.zip)
-
-Choose a parenthesization of a 1,024-letter word uniformly at random. Under $k$-associativity with $k=15$, 97.09% of parenthesizations have no equivalent alternative. Yet the average is about 753 alternatives per parenthesization.
-
-## Which equalities survive?
-
-Ordinary associativity lets us change parentheses freely while preserving the order of the letters. [Hein and Huang](https://arxiv.org/abs/1508.01688) studied a weaker law. For $k=2$, it takes the following form.
-
-$$
-((a*b)*c)*d = a*((b*c)*d).
-$$
-
-We can substitute an entire expression for any letter and apply the rule in either direction inside any subexpression. Two parenthesizations are equivalent if a sequence of these moves connects them.
-
-There are five ways to parenthesize four letters. The equality above connects two of them. Each of the other three forms a class of its own. If we choose one parenthesization uniformly at random, the probability that it has an alternative is $2/5$. If we choose two distinct parenthesizations uniformly at random, the probability that they are equivalent is $1/10$.
-
-## Two thresholds
-
-Let $N$ be the number of letters and $S$ the size of the class containing a uniformly chosen parenthesization. The number of alternatives is $W=S-1$. In Theorem 1 we show that the threshold for having any alternative is near $\log_2 N$, while the threshold for the mean number of alternatives is near $2\log_2 N$.
-
-If $k/\log_2 N$ tends to a number strictly between 1 and 2, the probability of having an alternative tends to zero even as the mean number of alternatives grows without bound.
-
-$$
-\Pr(W>0)\to 0,\qquad \mathbb{E}W\to\infty.
-$$
-
-In the example with 1,024 letters, the remaining 2.91% of parenthesizations have an average of 25,886 alternatives each. That brings the overall mean to 752.56. These figures are rounded from exact counts.
-
-## How many expressions account for half the equalities?
-
-A class of size $b$ contributes $b(b-1)$ ordered pairs of distinct equivalent expressions. We want to keep as few expressions as possible while retaining both members of at least half the pairs. Write $f_{1/2}$ for the smallest fraction of expressions we need to keep.
-
-For $N=4^r$ and $k=3r$, as $r\to\infty$, we obtain
-
-$$
-f_{1/2}=N^{-(3/4+o(1))N^{1/4}}.
-$$
-
-The constant $3/4$ is optimal even when we can keep just part of each class. [Theorem 2 and Corollary 3](/papers/k-associativity/en.pdf#page=2) give a more precise estimate and a formula for any fixed fraction of pairs strictly between zero and one.
 
 The [methodology section](/papers/k-associativity/en.pdf#page=1) describes the contributions of ChatGPT and Codex to the model, proofs and computations.
