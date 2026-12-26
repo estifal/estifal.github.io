@@ -1,0 +1,71 @@
+---
+interface Props { en?: boolean }
+const { en = false } = Astro.props;
+const choose = (n: number, k: number) => {
+  if (k < 0 || k > n) return 0n;
+  let c = 1n;
+  for (let i = 1; i <= Math.min(k, n-k); i++)
+    c = c * BigInt(n-i+1) / BigInt(i);
+  return c;
+};
+// Count subsets of deleted labels at build time. Round only for display.
+const values = Array.from({length: 101}, (_, j) => {
+  const total = choose(100, j);
+  const a = j > 90 ? 0n : total - choose(90, j-10);
+  let b = 0n;
+  for (let k = 1; k <= 10; k++)
+    b += (k % 2 ? 1n : -1n) * choose(10, k) * choose(100-10*k, j);
+  return [a, b].map(n => {
+    const v = Number((n * 100000000n + total/2n) / total) / 1000000;
+    const label = v === 100 && n < total ? '>99.999999' :
+        v === 0 && n > 0n ? '<0.000001' : String(v);
+    return {pct: v, text: (en ? label : label.replace('.', ',')) + '%'};
+  });
+});
+const names = en ? ['A · Ten with a designated member', 'B · One intact group'] :
+                   ['А · Десятка с выделенной аксиомой', 'Б · Одна целая группа'];
+---
+<survival-example data-values={JSON.stringify(values)}>
+  <label for="deleted">{en ? 'Axioms deleted' : 'Удалено аксиом'} <strong><span>30</span> / 100</strong></label>
+  <input id="deleted" type="range" min="0" max="100" step="1" value="30" autocomplete="off" />
+  <div class="readout" aria-live="polite">
+    {names.map((name, i) => <div class="row">
+      <div class="legend">{name}<output for="deleted">{values[30][i].text}</output></div>
+      <div class="track" aria-hidden="true"><div class="fill" style={`width: ${values[30][i].pct}%`}></div></div>
+    </div>)}
+  </div>
+  <small>{en ? 'Probability of survival. All subsets of the selected size are equally likely.' : 'Вероятность сохранения теоремы. Все наборы удаляемых аксиом заданного размера равновероятны.'}</small>
+</survival-example>
+<script>
+  class SurvivalExample extends HTMLElement {
+    connectedCallback() {
+      const rows = this.querySelectorAll<HTMLElement>('.row');
+      const slider = this.querySelector('input')!;
+      const count = this.querySelector('label span')!;
+      const data = JSON.parse(this.dataset.values!);
+      const show = () => {
+        count.textContent = slider.value;
+        rows.forEach((row, i) => {
+          const value = data[slider.valueAsNumber][i];
+          row.querySelector('output')!.textContent = value.text;
+          row.querySelector<HTMLElement>('.fill')!.style.width = value.pct + '%';
+        });
+      };
+      slider.oninput = show;
+      show();
+    }
+  }
+  if (!customElements.get('survival-example')) customElements.define('survival-example', SurvivalExample);
+</script>
+<style>
+  survival-example { display:block; margin:1.75rem 0; padding:clamp(14px, 3vw, 26px); background:var(--panel); border:1px solid var(--line); border-radius:14px; color:var(--fg); font-variant-numeric:tabular-nums }
+  label,.legend { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.3em .75em; line-height:1.5 }
+  label { font-size:1.08rem }
+  output { font-weight:700 }
+  input { display:block; width:100%; margin:.5em 0; height:32px; accent-color:var(--accent); cursor:pointer }
+  .row { margin-top:1rem }
+  .track { margin-top:.4em; height:10px; background:var(--line); border-radius:5px; overflow:hidden }
+  .fill { height:100%; background:var(--fg) }
+  .row:last-child .fill { background:var(--accent) }
+  small { display:block; margin-top:1.25rem; line-height:1.55; color:var(--muted) }
+</style>
