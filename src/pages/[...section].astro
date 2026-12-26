@@ -20,8 +20,8 @@ const { en, section } = Astro.props;
 const home = en ? "/en/" : "/";
 const hasPosts = articles(en).length > 0;
 const intro = en
-  ? "I lead the teams that build pricing algorithms and software at X5 Group."
-  : "В X5 Group руковожу командами, которые разрабатывают алгоритмы и сервисы ценообразования.";
+  ? "I currently lead the development of the algorithms at the core of X5 Group’s pricing system."
+  : "Сейчас я руковожу разработкой алгоритмического ядра системы ценообразования в X5 Group.";
 const blog = en ? "Blog" : "Блог";
 const title = section ? blog : en ? "Andrei Strokov — ML Engineer" : "Андрей Строков — ML Engineer";
 ---
