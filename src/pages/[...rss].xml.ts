@@ -1,3 +1,4 @@
+import { intro } from "../profile";
 import rss from "@astrojs/rss";
 import { articles } from "../data";
 export function getStaticPaths() {
@@ -10,9 +11,7 @@ export function GET({ site, props: { en } }: any) {
   return rss({
     site,
     title: "estifal",
-    description: en
-      ? "Notes on ML and optimization"
-      : "Заметки о машинном обучении и оптимизации",
+    description: intro(en),
     items: articles(en).map((a) => ({
       title: a.title,
       description: a.description,

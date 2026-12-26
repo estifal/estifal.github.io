@@ -171,7 +171,11 @@ nav [aria-current]:after {
   letter-spacing: 0.085em;
   gap: 12px;
 }
+.eyebrow span {
+  text-wrap: balance;
+}
 .eyebrow:before {
+  flex-shrink: 0;
   content: "";
   width: 28px;
   height: 2px;
